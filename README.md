@@ -96,26 +96,6 @@ Each detection engine is mapped to recognised FATF money laundering typologies:
 
 ---
 
-## Quick Start
-
-```bash
-# 1. Clone the repository
-git clone https://github.com/yourusername/aml-monitor.git
-cd aml-monitor
-
-# 2. Install dependencies
-pip install -r requirements.txt
-
-# 3. Run the full pipeline (generates data + detects + stores alerts)
-python run.py
-
-# 4. Launch the dashboard
-streamlit run dashboard/app.py
-```
-
-The pipeline runs entirely locally. No API keys or external services required.
-
----
 
 ## Project Structure
 
@@ -217,32 +197,3 @@ Every alert includes a plain-language reason alongside its score. This is a deli
 
 ---
 
-## Limitations and Honest Caveats
-
-This is a **portfolio and learning project**. It simplifies several things that production AML systems handle differently:
-
-- The synthetic data, while realistic in structure, does not reflect the complexity of real transaction datasets
-- The ML model is trained on the same data it scores — in production, models are trained on historical data and scored on new data
-- Graph cycle detection has performance limits on very large graphs — production systems use specialised graph databases (Neo4j, TigerGraph)
-- The SAR generator produces drafts only — production SAR tools integrate directly with FIU submission portals (FinCEN BSA E-Filing, NCA SARS)
-
----
-
-## Author
-
-Built by [Your Name] — AML & Compliance Consultant.  
-Background in financial crime compliance, regulatory frameworks, and legal analysis.  
-This project reflects domain knowledge translated into a working technical system.
-
----
-
-## References
-
-- FATF 40 Recommendations (2023 update)
-- FATF Guidance on the Risk-Based Approach for the Banking Sector (2014)
-- FATF Report on Professional Money Laundering (2018)
-- FATF Guidance on Beneficial Ownership (2023)
-- FinCEN BSA/AML Examination Manual
-- JMLSG Guidance for the UK Financial Sector (2023)
-- EBA Guidelines on ML/TF Risk Factors (EBA/GL/2021/02)
-- EU Anti-Money Laundering Directive 6 (AMLD6)
