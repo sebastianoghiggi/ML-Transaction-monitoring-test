@@ -1,0 +1,53 @@
+database:
+  transactions_db: "data/transactions.db"
+  alerts_db: "data/alerts.db"
+
+synthetic_data:
+  num_customers: 500
+  num_accounts: 800
+  num_transactions: 25000
+  seed: 42
+
+rules:
+  large_cash_threshold: 10000        # Flag transactions >= this value (USD)
+  structuring_window_days: 3         # Days to look back for structuring
+  structuring_count: 3               # Min transactions in window to flag
+  structuring_band_low: 8000         # Structuring suspicious range low
+  structuring_band_high: 9999        # Structuring suspicious range high
+  velocity_window_hours: 24          # Hours for velocity check
+  velocity_max_transactions: 10      # Max allowed transactions in window
+  velocity_max_amount: 50000         # Max allowed total amount in window
+  round_trip_window_hours: 72        # Hours to detect round-trip flows
+  dormant_days: 180                  # Days inactive before "dormant" label
+  dormant_spike_multiplier: 5        # Spike vs historical avg to flag
+
+ml:
+  contamination: 0.05                # Expected anomaly fraction (5%)
+  n_estimators: 100                  # Isolation Forest trees
+  features:
+    - amount
+    - hour_of_day
+    - day_of_week
+    - transactions_last_24h
+    - amount_last_7d
+    - counterparty_count_30d
+
+graph:
+  min_hub_degree: 5                  # Min connections to flag as hub
+  circular_flow_max_hops: 4          # Max hops to detect circular flows
+  passthrough_retention_rate: 0.10   # Flag if <10% of inflows are retained
+
+alerts:
+  score_weights:
+    rules: 0.40
+    ml: 0.35
+    graph: 0.25
+  risk_thresholds:
+    low: 0.30
+    medium: 0.55
+    high: 0.75
+  dedup_window_hours: 48             # Suppress duplicate alerts within window
+
+sar:
+  institution_name: "Demo Financial Institution"
+  fiu_contact: "compliance@demo-institution.com"
